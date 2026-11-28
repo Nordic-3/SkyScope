@@ -21,14 +21,13 @@ public class FilterServiceImpl implements FilterService {
   public List<FlightOfferDTO> filterOffers(
       List<FlightOfferDTO> flightOffers, ChosenFilters filter) {
     return flightOffers.stream()
-        .filter(
-            offer ->
-                filterPrice(offer, filter)
-                    && filterAirline(offer, filter)
-                    && filterTransferNumber(offer, filter)
-                    && filterLayoverTime(offer, filter)
-                    && filterAirplane(offer, filter)
-                    && filterCurrentlyFlyng(offer, filter))
+        .filter(offer ->
+            filterPrice(offer, filter)
+                && filterAirline(offer, filter)
+                && filterTransferNumber(offer, filter)
+                && filterLayoverTime(offer, filter)
+                && filterAirplane(offer, filter)
+                && filterCurrentlyFlyng(offer, filter))
         .toList();
   }
 
@@ -62,12 +61,11 @@ public class FilterServiceImpl implements FilterService {
 
   private List<String> getTransferNumbers(List<FlightOfferDTO> flightOffers) {
     return flightOffers.stream()
-        .map(
-            offer ->
-                offer.getItineraries().stream()
-                    .mapToInt(itinerary -> itinerary.getSegments().size() - 1)
-                    .max()
-                    .orElse(0))
+        .map(offer ->
+            offer.getItineraries().stream()
+                .mapToInt(itinerary -> itinerary.getSegments().size() - 1)
+                .max()
+                .orElse(0))
         .distinct()
         .sorted()
         .map(number -> " " + number + " átszállás")
@@ -76,15 +74,12 @@ public class FilterServiceImpl implements FilterService {
 
   private List<Duration> getTransferDurations(List<FlightOfferDTO> flightOffers) {
     return flightOffers.stream()
-        .map(
-            offer ->
-                offer.getItineraries().stream()
-                    .flatMap(
-                        itinerary ->
-                            FlightOfferFormatter.calculateLayoverTime(itinerary.getSegments())
-                                .stream())
-                    .max(Duration::compareTo)
-                    .orElse(Duration.ZERO))
+        .map(offer ->
+            offer.getItineraries().stream()
+                .flatMap(itinerary ->
+                    FlightOfferFormatter.calculateLayoverTime(itinerary.getSegments()).stream())
+                .max(Duration::compareTo)
+                .orElse(Duration.ZERO))
         .distinct()
         .filter(duration -> !duration.isZero())
         .sorted(Duration::compareTo)
@@ -134,10 +129,9 @@ public class FilterServiceImpl implements FilterService {
   private boolean filterTransferNumber(FlightOfferDTO offer, ChosenFilters filter) {
     return filter.getTransferNumber().isEmpty()
         || offer.getItineraries().stream()
-            .allMatch(
-                itinerary ->
-                    parseTransferNumber(itinerary.getTransferNumber())
-                        <= parseTransferNumber(filter.getTransferNumber()));
+            .allMatch(itinerary ->
+                parseTransferNumber(itinerary.getTransferNumber())
+                    <= parseTransferNumber(filter.getTransferNumber()));
   }
 
   private boolean filterLayoverTime(FlightOfferDTO offer, ChosenFilters filter) {
@@ -157,9 +151,8 @@ public class FilterServiceImpl implements FilterService {
 
   private List<Duration> getLayoverTime(FlightOfferDTO flightOffer) {
     return flightOffer.getItineraries().stream()
-        .flatMap(
-            itinerary ->
-                FlightOfferFormatter.calculateLayoverTime(itinerary.getSegments()).stream())
+        .flatMap(itinerary ->
+            FlightOfferFormatter.calculateLayoverTime(itinerary.getSegments()).stream())
         .toList();
   }
 

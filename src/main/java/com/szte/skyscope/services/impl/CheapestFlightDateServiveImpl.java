@@ -37,16 +37,15 @@ public class CheapestFlightDateServiveImpl implements CheapestFlightDateService 
     FlightOfferDTO flightOffer = flightOffers.getFirst();
     return flightOffer.getTravelerPricings().stream()
         .filter(travelerPricing -> travelerPricing.getTravelerType().equals("ADULT"))
-        .anyMatch(
-            travelerPricing -> {
-              String total = travelerPricing.getPrice().getTotal();
-              if (!total.isEmpty()) {
-                int price = Integer.parseInt(total.split("\\.")[0]);
-                return cheapestDateOffer.getPrice() < (price / 380)
-                    && cheapestDateOffer.getPrice() != price / 380;
-              }
-              return false;
-            });
+        .anyMatch(travelerPricing -> {
+          String total = travelerPricing.getPrice().getTotal();
+          if (!total.isEmpty()) {
+            int price = Integer.parseInt(total.split("\\.")[0]);
+            return cheapestDateOffer.getPrice() < (price / 380)
+                && cheapestDateOffer.getPrice() != price / 380;
+          }
+          return false;
+        });
   }
 
   private CheapestDateOffer getCheapestOffer(List<CheapestDateOffer> cheapestDateOffers) {

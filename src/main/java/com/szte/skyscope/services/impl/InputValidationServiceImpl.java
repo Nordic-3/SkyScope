@@ -140,14 +140,13 @@ public class InputValidationServiceImpl implements InputValidationService {
 
   private String allFieldIsCompulsory(TravellerWrapper travellers) {
     if (travellers.getTravellers().stream()
-        .anyMatch(
-            traveller ->
-                isNullOrEmpty(traveller.getGender())
-                    || isNullOrEmpty(traveller.getDateOfBirth())
-                    || isNullOrEmpty(traveller.getName().getFirstName())
-                    || isNullOrEmpty(traveller.getName().getLastName())
-                    || isNullOrEmptyContacts(traveller.getContact())
-                    || isNullOrEmptyDocuments(traveller.getDocuments()))) {
+        .anyMatch(traveller ->
+            isNullOrEmpty(traveller.getGender())
+                || isNullOrEmpty(traveller.getDateOfBirth())
+                || isNullOrEmpty(traveller.getName().getFirstName())
+                || isNullOrEmpty(traveller.getName().getLastName())
+                || isNullOrEmptyContacts(traveller.getContact())
+                || isNullOrEmptyDocuments(traveller.getDocuments()))) {
       return ALL_FIELD_IS_COMPULSORY;
     }
     return "";
@@ -156,36 +155,32 @@ public class InputValidationServiceImpl implements InputValidationService {
   private boolean isNullOrEmptyContacts(Traveller.Contact contact) {
     return isNullOrEmpty(contact.getEmailAddress())
         || contact.getPhones().stream()
-            .anyMatch(
-                phone ->
-                    isNullOrEmpty(phone.getCountryCallingCode())
-                        || isNullOrEmpty(phone.getNumber()));
+            .anyMatch(phone ->
+                isNullOrEmpty(phone.getCountryCallingCode()) || isNullOrEmpty(phone.getNumber()));
   }
 
   private boolean isNullOrEmptyDocuments(List<Passport> passports) {
     return passports.stream()
-        .anyMatch(
-            passport ->
-                isNullOrEmpty(passport.getIssuanceCountry())
-                    || isNullOrEmpty(passport.getNumber())
-                    || isNullOrEmpty(passport.getDocumentType())
-                    || isNullOrEmpty(passport.getBirthPlace())
-                    || isNullOrEmpty(passport.getIssuanceDate())
-                    || isNullOrEmpty(passport.getNationality())
-                    || isNullOrEmpty(passport.getExpiryDate())
-                    || isNullOrEmpty(passport.getValidityCountry()));
+        .anyMatch(passport ->
+            isNullOrEmpty(passport.getIssuanceCountry())
+                || isNullOrEmpty(passport.getNumber())
+                || isNullOrEmpty(passport.getDocumentType())
+                || isNullOrEmpty(passport.getBirthPlace())
+                || isNullOrEmpty(passport.getIssuanceDate())
+                || isNullOrEmpty(passport.getNationality())
+                || isNullOrEmpty(passport.getExpiryDate())
+                || isNullOrEmpty(passport.getValidityCountry()));
   }
 
   private String validEmailAddress(TravellerWrapper travellers) {
     if (travellers.getTravellers().stream()
             .anyMatch(traveller -> traveller.getContact().getEmailAddress() == null)
         || travellers.getTravellers().stream()
-            .noneMatch(
-                traveller ->
-                    traveller
-                        .getContact()
-                        .getEmailAddress()
-                        .matches("^[\\w\\-.]+@([\\w-]+\\.)+[\\w-]{2,}$"))) {
+            .noneMatch(traveller ->
+                traveller
+                    .getContact()
+                    .getEmailAddress()
+                    .matches("^[\\w\\-.]+@([\\w-]+\\.)+[\\w-]{2,}$"))) {
       return " Az email formátuma nem megfelelő!";
     }
     return "";
@@ -194,10 +189,9 @@ public class InputValidationServiceImpl implements InputValidationService {
   private String validateCountryCodes(TravellerWrapper travellers) {
     if (travellers.getTravellers().stream()
         .flatMap(traveller -> traveller.getDocuments().stream())
-        .anyMatch(
-            passport ->
-                passport.getIssuanceCountry().length() != 2
-                    || passport.getNationality().length() != 2)) {
+        .anyMatch(passport ->
+            passport.getIssuanceCountry().length() != 2
+                || passport.getNationality().length() != 2)) {
       return " Az állampolgárság és kiállító ország mezőbe két betűs rövidítést használjon!";
     }
     return "";
@@ -229,17 +223,16 @@ public class InputValidationServiceImpl implements InputValidationService {
 
   private String validDates(TravellerWrapper travellers) {
     if (travellers.getTravellers().stream()
-        .anyMatch(
-            traveller -> {
-              try {
-                LocalDate.parse(traveller.getDateOfBirth());
-                LocalDate.parse(traveller.getDocuments().getFirst().getIssuanceDate());
-                LocalDate.parse(traveller.getDocuments().getFirst().getExpiryDate());
-                return false;
-              } catch (Exception exception) {
-                return true;
-              }
-            })) {
+        .anyMatch(traveller -> {
+          try {
+            LocalDate.parse(traveller.getDateOfBirth());
+            LocalDate.parse(traveller.getDocuments().getFirst().getIssuanceDate());
+            LocalDate.parse(traveller.getDocuments().getFirst().getExpiryDate());
+            return false;
+          } catch (Exception exception) {
+            return true;
+          }
+        })) {
       return " Nem érvényes dátum formátum!";
     }
     return "";
@@ -248,15 +241,14 @@ public class InputValidationServiceImpl implements InputValidationService {
   private String passportExpireBeforeIssueDate(TravellerWrapper travellers) {
     if (travellers.getTravellers().stream()
         .flatMap(t -> t.getDocuments().stream())
-        .anyMatch(
-            passport -> {
-              try {
-                return LocalDate.parse(passport.getExpiryDate())
-                    .isBefore(LocalDate.parse(passport.getIssuanceDate()));
-              } catch (DateTimeParseException exception) {
-                return true;
-              }
-            })) {
+        .anyMatch(passport -> {
+          try {
+            return LocalDate.parse(passport.getExpiryDate())
+                .isBefore(LocalDate.parse(passport.getIssuanceDate()));
+          } catch (DateTimeParseException exception) {
+            return true;
+          }
+        })) {
       return " Az úti okmány lejárati dátuma hamarabb van, mint a kiállítása!";
     }
     return "";

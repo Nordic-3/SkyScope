@@ -54,33 +54,30 @@ public class FlightServiceImpl implements FlightService {
   @Override
   public void setAircraftType(List<FlightOfferDTO> flightOffers, Map<String, String> aircrafts) {
     getSegmentStream(flightOffers)
-        .forEach(
-            segment ->
-                segment
-                    .getAircraft()
-                    .setName(
-                        WordUtils.capitalizeFully(
-                            aircrafts.getOrDefault(
-                                segment.getAircraft().getCode(),
-                                segment.getAircraft().getCode()))));
+        .forEach(segment ->
+            segment
+                .getAircraft()
+                .setName(
+                    WordUtils.capitalizeFully(
+                        aircrafts.getOrDefault(
+                            segment.getAircraft().getCode(), segment.getAircraft().getCode()))));
   }
 
   @Override
   public void setCarrierNames(List<FlightOfferDTO> flightOffers, Map<String, String> carriers) {
     getSegmentStream(flightOffers)
-        .forEach(
-            segment -> {
-              segment.setCarrierName(
+        .forEach(segment -> {
+          segment.setCarrierName(
+              WordUtils.capitalizeFully(
+                  carriers.getOrDefault(segment.getCarrierCode(), segment.getCarrierCode())));
+          segment
+              .getOperating()
+              .setCarrierName(
                   WordUtils.capitalizeFully(
-                      carriers.getOrDefault(segment.getCarrierCode(), segment.getCarrierCode())));
-              segment
-                  .getOperating()
-                  .setCarrierName(
-                      WordUtils.capitalizeFully(
-                          carriers.getOrDefault(
-                              segment.getOperating().getCarrierCode(),
-                              segment.getOperating().getCarrierCode())));
-            });
+                      carriers.getOrDefault(
+                          segment.getOperating().getCarrierCode(),
+                          segment.getOperating().getCarrierCode())));
+        });
   }
 
   @Override
@@ -95,23 +92,21 @@ public class FlightServiceImpl implements FlightService {
   @Override
   public void setAirportNames(List<FlightOfferDTO> flightOffers, Map<String, String> airprots) {
     getSegmentStream(flightOffers)
-        .forEach(
-            segment -> {
-              segment
-                  .getDeparture()
-                  .setAirportName(
-                      WordUtils.capitalizeFully(
-                          airprots.getOrDefault(
-                              segment.getDeparture().getIataCode(),
-                              segment.getDeparture().getIataCode())));
-              segment
-                  .getArrival()
-                  .setAirportName(
-                      WordUtils.capitalizeFully(
-                          airprots.getOrDefault(
-                              segment.getArrival().getIataCode(),
-                              segment.getArrival().getIataCode())));
-            });
+        .forEach(segment -> {
+          segment
+              .getDeparture()
+              .setAirportName(
+                  WordUtils.capitalizeFully(
+                      airprots.getOrDefault(
+                          segment.getDeparture().getIataCode(),
+                          segment.getDeparture().getIataCode())));
+          segment
+              .getArrival()
+              .setAirportName(
+                  WordUtils.capitalizeFully(
+                      airprots.getOrDefault(
+                          segment.getArrival().getIataCode(), segment.getArrival().getIataCode())));
+        });
   }
 
   @Override
@@ -134,10 +129,9 @@ public class FlightServiceImpl implements FlightService {
   @Override
   public void setCallsigns(List<FlightOfferDTO> result, Map<String, String> icaoCodes) {
     getSegmentStream(result)
-        .forEach(
-            segment ->
-                segment.setCallSign(
-                    icaoCodes.get(segment.getOperating().getCarrierCode()) + segment.getNumber()));
+        .forEach(segment ->
+            segment.setCallSign(
+                icaoCodes.get(segment.getOperating().getCarrierCode()) + segment.getNumber()));
   }
 
   @Override
@@ -146,9 +140,8 @@ public class FlightServiceImpl implements FlightService {
       return;
     }
     getSegmentStream(result)
-        .forEach(
-            segment ->
-                segment.setCurrentlyFlying(planePositions.get(segment.getCallSign()) != null));
+        .forEach(segment ->
+            segment.setCurrentlyFlying(planePositions.get(segment.getCallSign()) != null));
   }
 
   private void setEnglishNameOfTheCities(FlightSearch flightSearch) {
@@ -190,9 +183,8 @@ public class FlightServiceImpl implements FlightService {
   private void setHungarianNameOfTravellerTypes(List<FlightOfferDTO> flightOffers) {
     flightOffers.stream()
         .flatMap(flightOffer -> flightOffer.getTravelerPricings().stream())
-        .forEach(
-            travelerPricing ->
-                travelerPricing.setTraveller(
-                    TravellerTypes.getValueFromType(travelerPricing.getTravelerType())));
+        .forEach(travelerPricing ->
+            travelerPricing.setTraveller(
+                TravellerTypes.getValueFromType(travelerPricing.getTravelerType())));
   }
 }

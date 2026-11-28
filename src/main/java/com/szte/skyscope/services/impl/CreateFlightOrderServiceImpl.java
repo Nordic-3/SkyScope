@@ -41,14 +41,13 @@ public class CreateFlightOrderServiceImpl implements CreateFlightOrderService {
   public void setTravellers(TravellerWrapper travellers, String email, FlightOfferDTO flightOffer) {
     flightOffer
         .getTravelerPricings()
-        .forEach(
-            travelerPricing ->
-                travellers
-                    .getTravellers()
-                    .add(
-                        new Traveller(
-                            travelerPricing.getTravelerId(),
-                            TravellerTypes.getValueFromType(travelerPricing.getTravelerType()))));
+        .forEach(travelerPricing ->
+            travellers
+                .getTravellers()
+                .add(
+                    new Traveller(
+                        travelerPricing.getTravelerId(),
+                        TravellerTypes.getValueFromType(travelerPricing.getTravelerType()))));
     travellers.getTravellers().getFirst().getContact().setEmailAddress(email);
   }
 
@@ -63,9 +62,8 @@ public class CreateFlightOrderServiceImpl implements CreateFlightOrderService {
   public void setContacts(TravellerWrapper travellers) {
     travellers
         .getTravellers()
-        .forEach(
-            traveller1 ->
-                traveller1.setContact(travellers.getTravellers().getFirst().getContact()));
+        .forEach(traveller1 ->
+            traveller1.setContact(travellers.getTravellers().getFirst().getContact()));
   }
 
   @Override
@@ -97,15 +95,14 @@ public class CreateFlightOrderServiceImpl implements CreateFlightOrderService {
   public void setTravellersName(FlightOfferDTO selectedOffer, List<Traveller> travelers) {
     selectedOffer
         .getTravelerPricings()
-        .forEach(
-            travelerPricing -> {
-              Traveller traveller =
-                  travelers.stream()
-                      .filter(t -> t.getId().equals(travelerPricing.getTravelerId()))
-                      .toList()
-                      .getFirst();
-              travelerPricing.setTraveller(
-                  traveller.getName().getLastName() + " " + traveller.getName().getFirstName());
-            });
+        .forEach(travelerPricing -> {
+          Traveller traveller =
+              travelers.stream()
+                  .filter(t -> t.getId().equals(travelerPricing.getTravelerId()))
+                  .toList()
+                  .getFirst();
+          travelerPricing.setTraveller(
+              traveller.getName().getLastName() + " " + traveller.getName().getFirstName());
+        });
   }
 }

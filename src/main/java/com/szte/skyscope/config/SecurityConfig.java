@@ -23,12 +23,11 @@ public class SecurityConfig {
         new OidcClientInitiatedLogoutSuccessHandler(clientRegistrationRepository);
     handler.setPostLogoutRedirectUri("{baseUrl}");
     httpSecurity
-        .authorizeHttpRequests(
-            auth ->
-                auth.requestMatchers("/createOrder/**", "/profile")
-                    .authenticated()
-                    .anyRequest()
-                    .permitAll())
+        .authorizeHttpRequests(auth ->
+            auth.requestMatchers("/createOrder/**", "/profile")
+                .authenticated()
+                .anyRequest()
+                .permitAll())
         .oauth2Login(
             oauth2 -> oauth2.successHandler(new SavedRequestAwareAuthenticationSuccessHandler()))
         .logout(logout -> logout.logoutSuccessHandler(handler));

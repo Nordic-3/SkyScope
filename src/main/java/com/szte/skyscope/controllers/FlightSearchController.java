@@ -47,30 +47,26 @@ public class FlightSearchController {
 
     flightService
         .getFlightOffers(flightSearch, flightService.getToken(), searchId)
-        .thenAccept(
-            result -> {
-              flightService.setCallsigns(
-                  result,
-                  flightService.getIcaoCodes(
-                      searchStore.getSearchDatas(searchId).getCarrierDictionary(),
-                      flightService.getToken()));
-              flightService.setIsCurrentlyFlying(
-                  result, planePositionService.getAllPlanePositions());
-              flightService.setFlightOffersAttributes(result, searchId, flightService.getToken());
-              searchStore
-                  .getSearchDatas(searchId)
-                  .setSearchResult(sortResultService.sortOffersByDeffault(result));
-              searchStore
-                  .getSearchDatas(searchId)
-                  .setOriginalSearchResult(sortResultService.sortOffersByDeffault(result));
-            })
-        .exceptionally(
-            throwable -> {
-              log.error(
-                  "Error while fetching flight offers: {}", throwable.getMessage(), throwable);
-              searchStore.getSearchDatas(searchId).setSearchResult(new ArrayList<>());
-              return null;
-            });
+        .thenAccept(result -> {
+          flightService.setCallsigns(
+              result,
+              flightService.getIcaoCodes(
+                  searchStore.getSearchDatas(searchId).getCarrierDictionary(),
+                  flightService.getToken()));
+          flightService.setIsCurrentlyFlying(result, planePositionService.getAllPlanePositions());
+          flightService.setFlightOffersAttributes(result, searchId, flightService.getToken());
+          searchStore
+              .getSearchDatas(searchId)
+              .setSearchResult(sortResultService.sortOffersByDeffault(result));
+          searchStore
+              .getSearchDatas(searchId)
+              .setOriginalSearchResult(sortResultService.sortOffersByDeffault(result));
+        })
+        .exceptionally(throwable -> {
+          log.error("Error while fetching flight offers: {}", throwable.getMessage(), throwable);
+          searchStore.getSearchDatas(searchId).setSearchResult(new ArrayList<>());
+          return null;
+        });
 
     searchStore.getSearchDatas(searchId).setFlightSearch(flightSearch);
     return "loading";
@@ -143,15 +139,14 @@ public class FlightSearchController {
               searchId,
               sortResultService.sortOffersByPriceASC(
                   searchStore.getSearchDatas(searchId).getSearchResult()))
-          .thenAccept(
-              result -> {
-                if (result != null) {
-                  searchStore.getSearchDatas(searchId).setCheaperSearchResult(result);
-                  searchStore.getSearchDatas(searchId).setCheaperOfferAvailable(true);
-                } else {
-                  searchStore.getSearchDatas(searchId).setHaveToCheckForCheaperOffer(false);
-                }
-              });
+          .thenAccept(result -> {
+            if (result != null) {
+              searchStore.getSearchDatas(searchId).setCheaperSearchResult(result);
+              searchStore.getSearchDatas(searchId).setCheaperOfferAvailable(true);
+            } else {
+              searchStore.getSearchDatas(searchId).setHaveToCheckForCheaperOffer(false);
+            }
+          });
     }
   }
 

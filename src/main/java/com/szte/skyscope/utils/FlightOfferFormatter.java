@@ -19,21 +19,19 @@ public class FlightOfferFormatter {
   public List<FlightOfferDTO> formatFlightOfferFields(List<FlightOfferDTO> flightOffers) {
     List<FlightOfferDTO> formattedFlightOffers =
         flightOffers.stream().map(FlightOfferDTO::new).toList();
-    formattedFlightOffers.forEach(
-        flightOffer -> {
-          flightOffer
-              .getItineraries()
-              .forEach(
-                  itinerary -> {
-                    if (itinerary.getSegments().size() > 1) {
-                      itinerary.setLayoverTime(calculateLayoverTime(itinerary.getSegments()));
-                    }
-                    itinerary.setDuration(formatDuration(itinerary.getDuration()));
+    formattedFlightOffers.forEach(flightOffer -> {
+      flightOffer
+          .getItineraries()
+          .forEach(itinerary -> {
+            if (itinerary.getSegments().size() > 1) {
+              itinerary.setLayoverTime(calculateLayoverTime(itinerary.getSegments()));
+            }
+            itinerary.setDuration(formatDuration(itinerary.getDuration()));
 
-                    itinerary.getSegments().forEach(FlightOfferFormatter::formatAndSetSegmentData);
-                  });
-          formatAndSetPrice(flightOffer);
-        });
+            itinerary.getSegments().forEach(FlightOfferFormatter::formatAndSetSegmentData);
+          });
+      formatAndSetPrice(flightOffer);
+    });
     return formattedFlightOffers;
   }
 
@@ -77,11 +75,10 @@ public class FlightOfferFormatter {
   public void formatAndSetSingleOfferDuration(FlightOfferDTO flightOffer) {
     flightOffer
         .getItineraries()
-        .forEach(
-            itinerary -> {
-              itinerary.setDuration(formatDuration(itinerary.getDuration()));
-              itinerary.getSegments().forEach(FlightOfferFormatter::formatAndSetSegmentDurations);
-            });
+        .forEach(itinerary -> {
+          itinerary.setDuration(formatDuration(itinerary.getDuration()));
+          itinerary.getSegments().forEach(FlightOfferFormatter::formatAndSetSegmentDurations);
+        });
   }
 
   private void formatAndSetPrice(FlightOfferDTO flightOffer) {

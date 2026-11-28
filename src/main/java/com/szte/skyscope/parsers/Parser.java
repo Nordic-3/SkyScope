@@ -36,16 +36,15 @@ public class Parser {
     try {
       root = objectMapper.readTree(json);
       root.get("states")
-          .forEach(
-              onePlaneDetails ->
-                  planes.put(
+          .forEach(onePlaneDetails ->
+              planes.put(
+                  onePlaneDetails.get(1).asText().strip(),
+                  new Plane(
                       onePlaneDetails.get(1).asText().strip(),
-                      new Plane(
-                          onePlaneDetails.get(1).asText().strip(),
-                          onePlaneDetails.get(5).asText().strip(),
-                          onePlaneDetails.get(6).asText().strip(),
-                          onePlaneDetails.get(9).asDouble(),
-                          onePlaneDetails.get(10).asDouble())));
+                      onePlaneDetails.get(5).asText().strip(),
+                      onePlaneDetails.get(6).asText().strip(),
+                      onePlaneDetails.get(9).asDouble(),
+                      onePlaneDetails.get(10).asDouble())));
     } catch (Exception exception) {
       log.error("Error while parsing Json to Map of Planes {}", exception.getMessage(), exception);
       return new HashMap<>();
@@ -72,17 +71,14 @@ public class Parser {
     try {
       root = objectMapper.readTree(json);
       JsonNode datas = root.get("data");
-      datas.forEach(
-          jsonNode -> {
-            try {
-              flightOffers.add(objectMapper.treeToValue(jsonNode, FlightOfferDTO.class));
-            } catch (JsonProcessingException exception) {
-              log.error(
-                  "Error while parsing Json to FlightOfferDTO {}",
-                  exception.getMessage(),
-                  exception);
-            }
-          });
+      datas.forEach(jsonNode -> {
+        try {
+          flightOffers.add(objectMapper.treeToValue(jsonNode, FlightOfferDTO.class));
+        } catch (JsonProcessingException exception) {
+          log.error(
+              "Error while parsing Json to FlightOfferDTO {}", exception.getMessage(), exception);
+        }
+      });
     } catch (Exception exception) {
       log.error("Error while parsing Json to FlightOfferDTO {}", exception.getMessage(), exception);
       return new ArrayList<>();
@@ -129,16 +125,15 @@ public class Parser {
       objectMapper
           .readTree(json)
           .get("data")
-          .forEach(
-              data ->
-                  cheapestDateOffers.add(
-                      new CheapestDateOffer(
-                          data.get("origin").asText(),
-                          data.get("destination").asText(),
-                          data.get("departureDate").asText(),
-                          data.get("returnDate").asText(),
-                          data.get("price").get("total").asInt(),
-                          data.get("links").get("flightOffers").asText())));
+          .forEach(data ->
+              cheapestDateOffers.add(
+                  new CheapestDateOffer(
+                      data.get("origin").asText(),
+                      data.get("destination").asText(),
+                      data.get("departureDate").asText(),
+                      data.get("returnDate").asText(),
+                      data.get("price").get("total").asInt(),
+                      data.get("links").get("flightOffers").asText())));
     } catch (Exception exception) {
       log.error(
           "Error while parsing Json to CheapestDateOffer {}", exception.getMessage(), exception);
@@ -163,10 +158,8 @@ public class Parser {
     try {
       JsonNode root = objectMapper.readTree(response);
       root.get("data")
-          .forEach(
-              jsonNode ->
-                  icaoCodes.put(
-                      jsonNode.get("iataCode").asText(), jsonNode.get("icaoCode").asText()));
+          .forEach(jsonNode ->
+              icaoCodes.put(jsonNode.get("iataCode").asText(), jsonNode.get("icaoCode").asText()));
     } catch (Exception exception) {
       log.error("Error while parsing Json to Icao codes {}", exception.getMessage(), exception);
     }

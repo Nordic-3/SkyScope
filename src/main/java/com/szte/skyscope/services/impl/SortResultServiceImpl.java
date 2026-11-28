@@ -22,86 +22,82 @@ public class SortResultServiceImpl implements SortResultService {
   @Override
   public List<FlightOfferDTO> sortOffersByPriceASC(List<FlightOfferDTO> flightOffers) {
     return flightOffers.stream()
-        .sorted(
-            (o1, o2) -> {
-              if (!o1.getPrice().getTotal().isEmpty() && !o2.getPrice().getTotal().isEmpty()) {
-                if (Integer.parseInt(o1.getPrice().getTotal().split("\\.")[0])
-                    < Integer.parseInt(o2.getPrice().getTotal().split("\\.")[0])) {
-                  return -1;
-                }
-                if (Integer.parseInt(o1.getPrice().getTotal().split("\\.")[0])
-                    == Integer.parseInt(o2.getPrice().getTotal().split("\\.")[0])) {
-                  return 0;
-                }
-              }
-              return 1;
-            })
+        .sorted((o1, o2) -> {
+          if (!o1.getPrice().getTotal().isEmpty() && !o2.getPrice().getTotal().isEmpty()) {
+            if (Integer.parseInt(o1.getPrice().getTotal().split("\\.")[0])
+                < Integer.parseInt(o2.getPrice().getTotal().split("\\.")[0])) {
+              return -1;
+            }
+            if (Integer.parseInt(o1.getPrice().getTotal().split("\\.")[0])
+                == Integer.parseInt(o2.getPrice().getTotal().split("\\.")[0])) {
+              return 0;
+            }
+          }
+          return 1;
+        })
         .toList();
   }
 
   @Override
   public List<FlightOfferDTO> sortOffersByPriceDSC(List<FlightOfferDTO> flightOffers) {
     return flightOffers.stream()
-        .sorted(
-            (o1, o2) -> {
-              if (!o1.getPrice().getTotal().isEmpty() && !o2.getPrice().getTotal().isEmpty()) {
-                if (Integer.parseInt(o1.getPrice().getTotal().split("\\.")[0])
-                    > Integer.parseInt(o2.getPrice().getTotal().split("\\.")[0])) {
-                  return -1;
-                }
-                if (Integer.parseInt(o1.getPrice().getTotal().split("\\.")[0])
-                    == Integer.parseInt(o2.getPrice().getTotal().split("\\.")[0])) {
-                  return 0;
-                }
-              }
-              return 1;
-            })
+        .sorted((o1, o2) -> {
+          if (!o1.getPrice().getTotal().isEmpty() && !o2.getPrice().getTotal().isEmpty()) {
+            if (Integer.parseInt(o1.getPrice().getTotal().split("\\.")[0])
+                > Integer.parseInt(o2.getPrice().getTotal().split("\\.")[0])) {
+              return -1;
+            }
+            if (Integer.parseInt(o1.getPrice().getTotal().split("\\.")[0])
+                == Integer.parseInt(o2.getPrice().getTotal().split("\\.")[0])) {
+              return 0;
+            }
+          }
+          return 1;
+        })
         .toList();
   }
 
   @Override
   public List<FlightOfferDTO> sortOffersByFlyTimeAsc(List<FlightOfferDTO> flightOffers) {
     return flightOffers.stream()
-        .sorted(
-            (o1, o2) -> {
-              if (!o1.getItineraries().getFirst().getDuration().isEmpty()
-                  && !o2.getItineraries().getFirst().getDuration().isEmpty()) {
-                if (Duration.parse(o1.getItineraries().getFirst().getDuration())
-                        .compareTo(Duration.parse(o2.getItineraries().getFirst().getDuration()))
-                    < 0) {
-                  return -1;
-                }
-                if (Duration.parse(o1.getItineraries().getFirst().getDuration())
-                        .compareTo(Duration.parse(o2.getItineraries().getFirst().getDuration()))
-                    == 0) {
-                  return 0;
-                }
-              }
-              return 1;
-            })
+        .sorted((o1, o2) -> {
+          if (!o1.getItineraries().getFirst().getDuration().isEmpty()
+              && !o2.getItineraries().getFirst().getDuration().isEmpty()) {
+            if (Duration.parse(o1.getItineraries().getFirst().getDuration())
+                    .compareTo(Duration.parse(o2.getItineraries().getFirst().getDuration()))
+                < 0) {
+              return -1;
+            }
+            if (Duration.parse(o1.getItineraries().getFirst().getDuration())
+                    .compareTo(Duration.parse(o2.getItineraries().getFirst().getDuration()))
+                == 0) {
+              return 0;
+            }
+          }
+          return 1;
+        })
         .toList();
   }
 
   @Override
   public List<FlightOfferDTO> sortOffersByFlyTimeDsc(List<FlightOfferDTO> flightOffers) {
     return flightOffers.stream()
-        .sorted(
-            (o1, o2) -> {
-              if (!o1.getItineraries().getFirst().getDuration().isEmpty()
-                  && !o2.getItineraries().getFirst().getDuration().isEmpty()) {
-                if (Duration.parse(o1.getItineraries().getFirst().getDuration())
-                        .compareTo(Duration.parse(o2.getItineraries().getFirst().getDuration()))
-                    > 0) {
-                  return -1;
-                }
-                if (Duration.parse(o1.getItineraries().getFirst().getDuration())
-                        .compareTo(Duration.parse(o2.getItineraries().getFirst().getDuration()))
-                    == 0) {
-                  return 0;
-                }
-              }
-              return 1;
-            })
+        .sorted((o1, o2) -> {
+          if (!o1.getItineraries().getFirst().getDuration().isEmpty()
+              && !o2.getItineraries().getFirst().getDuration().isEmpty()) {
+            if (Duration.parse(o1.getItineraries().getFirst().getDuration())
+                    .compareTo(Duration.parse(o2.getItineraries().getFirst().getDuration()))
+                > 0) {
+              return -1;
+            }
+            if (Duration.parse(o1.getItineraries().getFirst().getDuration())
+                    .compareTo(Duration.parse(o2.getItineraries().getFirst().getDuration()))
+                == 0) {
+              return 0;
+            }
+          }
+          return 1;
+        })
         .toList();
   }
 
@@ -109,9 +105,8 @@ public class SortResultServiceImpl implements SortResultService {
   public List<FlightOfferDTO> sortOffersByTransferTimeDsc(List<FlightOfferDTO> flightOffers) {
     return flightOffers.stream()
         .sorted(
-            Comparator.comparingInt(
-                    (FlightOfferDTO offer) ->
-                        offer.getItineraries().getFirst().getSegments().size())
+            Comparator.comparingInt((FlightOfferDTO offer) ->
+                    offer.getItineraries().getFirst().getSegments().size())
                 .reversed())
         .toList();
   }

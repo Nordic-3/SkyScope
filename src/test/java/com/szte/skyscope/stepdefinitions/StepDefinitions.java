@@ -278,49 +278,43 @@ public class StepDefinitions {
     webElementHelper.clickAllButton("button[name='details']");
     webElementHelper
         .getElementsTextInList("p[name='layoverTime']")
-        .forEach(
-            layover -> {
-              int totalMinutes =
-                  Integer.parseInt(layover.split(" ")[2]) * 60
-                      + Integer.parseInt(layover.split(" ")[4]);
-              int filteredTotalMinutes =
-                  Integer.parseInt(
-                              dataStore.getValue("transferDuration", String.class).split(" ")[0])
-                          * 60
-                      + Integer.parseInt(
-                          dataStore.getValue("transferDuration", String.class).split(" ")[2]);
-              assertTrue(totalMinutes <= filteredTotalMinutes);
-            });
+        .forEach(layover -> {
+          int totalMinutes =
+              Integer.parseInt(layover.split(" ")[2]) * 60
+                  + Integer.parseInt(layover.split(" ")[4]);
+          int filteredTotalMinutes =
+              Integer.parseInt(dataStore.getValue("transferDuration", String.class).split(" ")[0])
+                      * 60
+                  + Integer.parseInt(
+                      dataStore.getValue("transferDuration", String.class).split(" ")[2]);
+          assertTrue(totalMinutes <= filteredTotalMinutes);
+        });
   }
 
   @Then("I should see offers with at least one flight of the specified airlines")
   public void shouldSeeOffersWithAtLeastOneFlightOfTheSpecifiedAirlines() {
     webElementHelper
         .getElementsBySelector("button[name='details']")
-        .forEach(
-            element -> {
-              element.click();
-              assertTrue(
-                  webElementHelper.getElementsTextInList("p[name='carrierAirline']").stream()
-                      .anyMatch(
-                          s -> s.equals(dataStore.getValue("filteredAirline", String.class))));
-              element.click();
-            });
+        .forEach(element -> {
+          element.click();
+          assertTrue(
+              webElementHelper.getElementsTextInList("p[name='carrierAirline']").stream()
+                  .anyMatch(s -> s.equals(dataStore.getValue("filteredAirline", String.class))));
+          element.click();
+        });
   }
 
   @Then("I should see offers with at least one flight of the specified airplane type")
   public void shouldSeeOffersWithAtLeastOneFlightOfTheSpecifiedAirplaneType() {
     webElementHelper
         .getElementsBySelector("button[name='details']")
-        .forEach(
-            element -> {
-              element.click();
-              assertTrue(
-                  webElementHelper.getElementsTextInList("p[name='aircraftType']").stream()
-                      .anyMatch(
-                          s -> s.equals(dataStore.getValue("filteredAirplane", String.class))));
-              element.click();
-            });
+        .forEach(element -> {
+          element.click();
+          assertTrue(
+              webElementHelper.getElementsTextInList("p[name='aircraftType']").stream()
+                  .anyMatch(s -> s.equals(dataStore.getValue("filteredAirplane", String.class))));
+          element.click();
+        });
   }
 
   @Then("I should see the success confirmation message")
@@ -437,12 +431,11 @@ public class StepDefinitions {
   private List<Integer> getDurations() {
     return webElementHelper.getElementsTextInList("h5[name='durationAndTransfers']").stream()
         .map(s -> s.split(" "))
-        .map(
-            s -> {
-              int hours = Integer.parseInt(s[0]);
-              int minutes = Integer.parseInt(s[2]);
-              return hours * 60 + minutes;
-            })
+        .map(s -> {
+          int hours = Integer.parseInt(s[0]);
+          int minutes = Integer.parseInt(s[2]);
+          return hours * 60 + minutes;
+        })
         .toList();
   }
 
