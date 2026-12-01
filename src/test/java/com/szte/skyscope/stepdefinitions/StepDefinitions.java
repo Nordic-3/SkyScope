@@ -144,12 +144,12 @@ public class StepDefinitions {
 
   @When("I fill in the payment details with valid information")
   public void fillThePaymentDetails() {
-    webElementHelper.fillInputField("input#email", "automataTest@test.hu");
-    webElementHelper.fillInputField("input#cardNumber", "4242 424242424242");
-    webElementHelper.fillInputField("input#cardExpiry", "09/30");
-    webElementHelper.fillInputField("input#cardCvc", "999");
-    webElementHelper.fillInputField("input#billingName", "Test Elek");
-    webElementHelper.selectOptionFromAllDropDownsByValue("select#billingCountry", "Hungary");
+    webElementHelper.fillInputField("input#linkAuthentication-emailInput", "automataTest@test.hu");
+    webElementHelper.fillInputField("input#payment-numberInput", "4242 424242424242");
+    webElementHelper.fillInputField("input#payment-expiryInput", "09/30");
+    webElementHelper.fillInputField("input#payment-cvcInput", "999");
+    webElementHelper.fillInputField("input#payment-nameInput", "Test Elek");
+    webElementHelper.selectOptionFromAllDropDownsByLabel("select#payment-countryInput", "Hungary");
     webElementHelper.clickButton("button[type='submit']");
   }
 

@@ -1,9 +1,13 @@
 package com.szte.skyscope.helper;
 
 import com.microsoft.playwright.ElementHandle;
+import com.microsoft.playwright.Frame;
+import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.LoadState;
+import com.microsoft.playwright.options.SelectOption;
 import java.util.List;
+import java.util.function.Consumer;
 
 public class WebElementHelper {
   private final Page page;
@@ -13,13 +17,22 @@ public class WebElementHelper {
   }
 
   public void fillInputField(String selector, String value) {
-    waitForElementToBeVisible(selector);
-    page.fill(selector, value);
+    page.waitForCondition(() -> findVisibleFrame(selector) != null);
+    Frame frame = findVisibleFrame(selector);
+    if (frame == null) {
+      throw new IllegalStateException("Visible input not found for selector: " + selector);
+    }
+    frame.locator(selector).fill(value);
   }
 
   public void clickButton(String selector) {
     page.waitForLoadState(LoadState.DOMCONTENTLOADED);
-    page.click(selector);
+    page.waitForCondition(() -> findVisibleLocator(selector) != null);
+    Locator button = findVisibleLocator(selector);
+    if (button == null) {
+      throw new IllegalStateException("Visible button not found for selector: " + selector);
+    }
+    button.click();
   }
 
   public void clickAllButton(String selector) {
@@ -64,7 +77,12 @@ public class WebElementHelper {
   }
 
   public void selectOptionFromAllDropDownsByValue(String selector, String value) {
-    page.querySelectorAll(selector).forEach(e -> e.selectOption(value));
+    selectOptionFromAllDropDowns(selector, dropdown -> dropdown.selectOption(value));
+  }
+
+  public void selectOptionFromAllDropDownsByLabel(String selector, String label) {
+    selectOptionFromAllDropDowns(
+        selector, dropdown -> dropdown.selectOption(new SelectOption().setLabel(label)));
   }
 
   public String getValueOfAnAttribute(String selector, String attribute) {
@@ -85,5 +103,31 @@ public class WebElementHelper {
 
   public void checkCheckbox(String selector) {
     page.check(selector);
+  }
+
+  private void selectOptionFromAllDropDowns(String selector, Consumer<Locator> select) {
+    page.waitForCondition(() -> findVisibleFrame(selector) != null);
+    Frame frame = findVisibleFrame(selector);
+    if (frame == null) {
+      throw new IllegalStateException("Visible dropdown not found for selector: " + selector);
+    }
+    frame.locator(selector).all().stream()
+            .filter(Locator::isVisible)
+            .forEach(select);
+  }
+
+  private Frame findVisibleFrame(String selector) {
+    return page.frames().stream()
+            .filter(frame -> frame.locator(selector).all().stream().anyMatch(Locator::isVisible))
+            .findFirst()
+            .orElse(null);
+  }
+
+  private Locator findVisibleLocator(String selector) {
+    return page.frames().stream()
+            .flatMap(frame -> frame.locator(selector).all().stream())
+            .filter(Locator::isVisible)
+            .findFirst()
+            .orElse(null);
   }
 }
