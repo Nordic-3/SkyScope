@@ -111,23 +111,21 @@ public class WebElementHelper {
     if (frame == null) {
       throw new IllegalStateException("Visible dropdown not found for selector: " + selector);
     }
-    frame.locator(selector).all().stream()
-            .filter(Locator::isVisible)
-            .forEach(select);
+    frame.locator(selector).all().stream().filter(Locator::isVisible).forEach(select);
   }
 
   private Frame findVisibleFrame(String selector) {
     return page.frames().stream()
-            .filter(frame -> frame.locator(selector).all().stream().anyMatch(Locator::isVisible))
-            .findFirst()
-            .orElse(null);
+        .filter(frame -> frame.locator(selector).all().stream().anyMatch(Locator::isVisible))
+        .findFirst()
+        .orElse(null);
   }
 
   private Locator findVisibleLocator(String selector) {
     return page.frames().stream()
-            .flatMap(frame -> frame.locator(selector).all().stream())
-            .filter(Locator::isVisible)
-            .findFirst()
-            .orElse(null);
+        .flatMap(frame -> frame.locator(selector).all().stream())
+        .filter(Locator::isVisible)
+        .findFirst()
+        .orElse(null);
   }
 }
